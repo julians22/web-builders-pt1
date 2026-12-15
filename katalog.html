@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog Produk | Mega Electric</title>
+<meta name="description" content="Katalog lengkap MCB, MCCB, kontaktor magnetik, thermal overload relay, surge arrester, dan timer switch dari Mega Electric.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink: '#0B0F19', card: '#131B2E', volt: '#0EA5E9', amber: '#F59E0B' },
+  fontFamily: { head: ['"Barlow Condensed"', 'sans-serif'], body: ['"IBM Plex Sans"', 'sans-serif'] }
+}}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { background: #0B0F19; color: #cbd5e1; font-family: 'IBM Plex Sans', sans-serif; }
+  a[href], button, [role="button"], select, label[for] { cursor: pointer; }
+  :focus-visible { outline: 2px solid #F59E0B; outline-offset: 3px; border-radius: 4px; }
+  .hazard { height: 6px; background: repeating-linear-gradient(-45deg, #F59E0B 0 12px, #0B0F19 12px 24px); }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .pcard { background: #131B2E; border: 1px solid #1e293b; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .pcard:hover, .pcard:focus-visible { transform: translateY(-5px); border-color: #0EA5E9; box-shadow: 0 0 0 1px #0EA5E9, 0 10px 30px -8px rgba(14,165,233,.45); }
+  .pvis { background: repeating-linear-gradient(135deg, rgba(148,163,184,.06) 0 2px, transparent 2px 14px), #0f1626; }
+  #grid { transition: opacity .25s ease, transform .25s ease; }
+  #grid.swap { opacity: 0; transform: translateY(10px); }
+  .tab[aria-selected="true"] { background: #0EA5E9; color: #04121c; border-color: #0EA5E9; }
+  #modal { transition: opacity .2s ease; }
+  #modal .sheet { transition: transform .25s ease; }
+  #modal.hidden-m { opacity: 0; pointer-events: none; }
+  #modal.hidden-m .sheet { transform: translateY(20px) scale(.98); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .pcard, #grid, #modal, #modal .sheet { transition: none; transform: none; }
+    .reveal { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="fixed top-0 inset-x-0 z-40 bg-ink/90 backdrop-blur border-b border-slate-800">
+  <nav class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4" aria-label="Navigasi utama">
+    <a href="index.html#beranda" class="flex items-center gap-2 font-head text-2xl font-bold tracking-wide text-white">
+      <span class="grid place-items-center w-9 h-9 rounded bg-amber text-ink"><i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i></span>
+      MEGA ELECTRIC
+    </a>
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <li><a class="hover:text-white" href="index.html#beranda">Beranda</a></li>
+      <li><a class="text-white border-b-2 border-amber pb-1" aria-current="page" href="katalog.html">Katalog Produk</a></li>
+      <li><a class="hover:text-white" href="index.html#keunggulan">Keunggulan</a></li>
+      <li><a class="hover:text-white" href="#kontak">Kontak</a></li>
+    </ul>
+    <div class="flex items-center gap-2">
+      <a data-wa="Halo Mega Electric, saya ingin konsultasi / minta penawaran." target="_blank" rel="noopener noreferrer" href="https://wa.me/6281234567890" class="hidden sm:inline-flex items-center gap-2 bg-amber text-ink font-semibold text-sm px-4 py-2.5 rounded hover:bg-amber/90 transition">
+        <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>Konsultasi / Minta Penawaran
+      </a>
+      <button id="menuBtn" class="md:hidden grid place-items-center w-11 h-11 rounded border border-slate-700 text-white" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu">
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-ink px-4 pb-4">
+    <ul class="flex flex-col text-base">
+      <li><a class="block py-3 border-b border-slate-800" href="index.html#beranda">Beranda</a></li>
+      <li><a class="block py-3 border-b border-slate-800" href="katalog.html">Katalog Produk</a></li>
+      <li><a class="block py-3 border-b border-slate-800" href="index.html#keunggulan">Keunggulan</a></li>
+      <li><a class="block py-3 border-b border-slate-800" href="#kontak">Kontak</a></li>
+    </ul>
+    <a data-wa="Halo Mega Electric, saya ingin konsultasi / minta penawaran." target="_blank" rel="noopener noreferrer" href="https://wa.me/6281234567890" class="mt-4 flex justify-center items-center gap-2 bg-amber text-ink font-semibold px-4 py-3 rounded">
+      <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>Konsultasi / Minta Penawaran
+    </a>
+  </div>
+</header>
+
+<main class="pt-16">
+<section class="max-w-7xl mx-auto px-4 py-14">
+  <div class="reveal max-w-2xl">
+    <h1 class="font-head text-5xl sm:text-6xl font-bold text-white">Katalog Produk</h1>
+    <p class="mt-3 text-slate-400">Seluruh produk Mega Electric. Pilih tab kategori atau cari berdasarkan nama, merek, atau rating.</p>
+  </div>
+
+  <div class="reveal mt-8 flex flex-col lg:flex-row lg:items-center gap-4 justify-between">
+    <div id="tabs" role="tablist" aria-label="Kategori produk" class="flex flex-wrap gap-2"></div>
+    <div class="relative w-full lg:w-80">
+      <label for="search" class="sr-only">Cari produk</label>
+      <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true"></i>
+      <input id="search" type="search" placeholder="Cari nama produk, merek, atau rating" class="w-full bg-card border border-slate-700 rounded pl-10 pr-3 py-3 text-sm text-white placeholder-slate-500 focus:border-volt focus:outline-none">
+    </div>
+  </div>
+
+  <p id="count" class="mt-6 text-sm text-slate-500" aria-live="polite"></p>
+  <div id="grid" class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+  <div id="empty" class="hidden mt-8 border border-dashed border-slate-700 rounded-lg p-10 text-center">
+    <p class="text-white font-semibold">Produk tidak ditemukan</p>
+    <p class="mt-1 text-slate-400 text-sm">Coba kata kunci lain atau pilih kategori Semua. Produk yang Anda cari mungkin tersedia atas permintaan.</p>
+    <a data-wa="Halo Mega Electric, saya mencari produk yang belum ada di katalog." target="_blank" rel="noopener noreferrer" href="https://wa.me/6281234567890" class="mt-5 inline-flex items-center gap-2 bg-amber text-ink font-semibold text-sm px-4 py-2.5 rounded">Tanyakan ke Sales via WhatsApp</a>
+  </div>
+
+  <div class="reveal mt-14 border border-slate-800 bg-card rounded-lg p-6 flex flex-wrap items-center justify-between gap-4">
+    <div><p class="font-head text-2xl font-bold text-white">Butuh banyak item atau harga proyek?</p><p class="text-sm text-slate-400 mt-1">Kirim daftar kebutuhan Anda, kami balas dengan penawaran per item.</p></div>
+    <a data-wa="Halo Mega Electric, saya ingin minta penawaran untuk beberapa produk." target="_blank" rel="noopener noreferrer" href="https://wa.me/6281234567890" class="inline-flex items-center gap-2 bg-amber text-ink font-semibold text-sm px-5 py-3 rounded"><i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>Minta Penawaran via WA</a>
+  </div>
+</section>
+</main>
+
+<footer id="kontak" class="bg-ink">
+  <div class="hazard" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto px-4 py-16 grid gap-10 md:grid-cols-3">
+    <div class="reveal">
+      <p class="flex items-center gap-2 font-head text-2xl font-bold text-white"><i data-lucide="zap" class="w-6 h-6 text-amber" aria-hidden="true"></i>MEGA ELECTRIC</p>
+      <p class="mt-3 text-sm text-slate-400 leading-relaxed max-w-xs">Pemasok komponen listrik dan panel industri untuk proyek, pabrik, dan usaha komersial.</p>
+    </div>
+    <div class="reveal text-sm space-y-4">
+      <div class="flex gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-volt shrink-0" aria-hidden="true"></i><p>Kantor &amp; Gudang<br>Jl. Contoh Industri No. 12, Kawasan Pergudangan, Jakarta (alamat placeholder)</p></div>
+      <div class="flex gap-3"><i data-lucide="clock" class="w-5 h-5 text-volt shrink-0" aria-hidden="true"></i><p>Senin sampai Jumat, 08.00 sampai 17.00<br>Sabtu, 08.00 sampai 13.00</p></div>
+    </div>
+    <div class="reveal text-sm space-y-4">
+      <div class="flex gap-3"><i data-lucide="phone" class="w-5 h-5 text-volt shrink-0" aria-hidden="true"></i><p><a class="hover:text-white" href="tel:+62211234567">(021) 123 4567</a></p></div>
+      <div class="flex gap-3"><i data-lucide="message-circle" class="w-5 h-5 text-volt shrink-0" aria-hidden="true"></i><p><a class="hover:text-white" data-wa="Halo Mega Electric, saya ingin bertanya." target="_blank" rel="noopener noreferrer" href="https://wa.me/6281234567890">WhatsApp 0812 3456 7890</a></p></div>
+    </div>
+  </div>
+  <p class="border-t border-slate-800 py-5 text-center text-xs text-slate-500">&copy; <span id="yr">2026</span> Mega Electric. Hak cipta dilindungi.</p>
+</footer>
+
+<div id="modal" class="hidden-m fixed inset-0 z-50 grid place-items-center p-4 bg-slate-950/80" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-hidden="true">
+  <div class="sheet bg-card border border-slate-700 rounded-lg w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
+    <div class="flex items-start justify-between gap-4">
+      <div><p id="mCode" class="text-amber font-semibold text-sm"></p><h3 id="mTitle" class="font-head text-3xl font-bold text-white leading-tight"></h3></div>
+      <button id="mClose" class="grid place-items-center w-11 h-11 rounded border border-slate-700 text-white shrink-0" aria-label="Tutup detail"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
+    </div>
+    <p id="mDesc" class="mt-3 text-slate-400 text-sm leading-relaxed"></p>
+    <dl id="mSpecs" class="mt-5 divide-y divide-slate-800 border-y border-slate-800 text-sm"></dl>
+    <a id="mWa" target="_blank" rel="noopener noreferrer" href="#" class="mt-6 flex justify-center items-center gap-2 bg-amber text-ink font-semibold px-4 py-3 rounded"><i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>Tanya Harga via WA</a>
+  </div>
+</div>
+
+<script src="products.js"></script>
+<script src="catalog.js"></script>
+<script>
+initPage();
+mountCatalog();
+</script>
+</body>
+</html>
